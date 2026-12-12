@@ -283,11 +283,14 @@ declare
   clean text;
   key text;
   seen text[] := '{}';
+  before_keys text[];
+  after_keys text[];
 begin
   perform public.require_organizer(p_password);
   if p_names is null or array_length(p_names, 1) is null then
     return jsonb_build_object('ok', false, 'error', 'Cole pelo menos um nome.');
   end if;
+  select coalesce(array_agg(name_key order by name_key), '{}') into before_keys from public.participants;
   foreach raw in array p_names loop
     clean := regexp_replace(trim(coalesce(raw, '')), '\s+', ' ', 'g');
     key := public.normalize_name(clean);
@@ -305,6 +308,11 @@ begin
   delete from public.participants
     where claimed_at is null
       and not (name_key = any(seen));
+  select coalesce(array_agg(name_key order by name_key), '{}') into after_keys from public.participants;
+  if before_keys is distinct from after_keys then
+    update public.participants set friend_id = null, revealed_at = null;
+    update public.event set drawn = false, reveal_enabled = false where id = 1;
+  end if;
   return jsonb_build_object('ok', true, 'count', (select count(*) from public.participants));
 end;
 $$;

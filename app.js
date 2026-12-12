@@ -211,10 +211,35 @@
     }
   });
 
-  $("btnSample").addEventListener("click", function () {
-    var names = [];
-    for (var i = 1; i <= 48; i++) names.push("Participante " + String(i).padStart(2, "0"));
+  $("btnAddName").addEventListener("click", async function () {
+    hideBanner();
+    var extra = $("addName").value.replace(/\s+/g, " ").trim();
+    if (!extra) {
+      showBanner("Escreva o nome a acrescentar.", "error");
+      return;
+    }
+    var names = $("nameList").value.split(/\r?\n/).map(function (name) {
+      return name.replace(/\s+/g, " ").trim();
+    }).filter(Boolean);
+    var key = extra.toLocaleLowerCase("pt");
+    if (names.some(function (name) { return name.toLocaleLowerCase("pt") === key; })) {
+      showBanner("Esse nome já está na lista.", "error");
+      return;
+    }
+    names.push(extra);
     $("nameList").value = names.join("\n");
+    $("addName").value = "";
+    try {
+      var data = await Api.rpc("save_names", { p_password: orgPassword, p_names: names });
+      if (!data.ok) {
+        showBanner(data.error, "error");
+        return;
+      }
+      await loadMonitor();
+      showBanner("Nome acrescentado. A lista tem " + data.count + " nomes.", "ok");
+    } catch (err) {
+      showBanner(err.message, "error");
+    }
   });
 
   $("btnAddEx").addEventListener("click", async function () {

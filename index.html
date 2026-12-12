@@ -99,11 +99,15 @@
 
           <article class="card">
             <h2>Lista oficial</h2>
-            <p class="help">Um nome por linha. Pode ter mais de 45 pessoas. Quem já pediu o código não é apagado.</p>
-            <textarea id="nameList" rows="10" placeholder="Ana&#10;Bruno&#10;Carla"></textarea>
+            <p class="help">A lista fica guardada. Para acrescentar alguém mais tarde, escreva o nome abaixo ou numa linha nova e guarde a lista. Quem já pediu o código não é apagado. Se a lista mudar depois do sorteio, o sorteio é anulado e tem de ser feito outra vez.</p>
+            <textarea id="nameList" rows="14" placeholder="Ana&#10;Bruno&#10;Carla"></textarea>
+            <label for="addName">Acrescentar um nome</label>
+            <div class="row">
+              <input id="addName" maxlength="60" placeholder="Nome a acrescentar">
+              <button type="button" class="secondary" id="btnAddName">Adicionar à lista</button>
+            </div>
             <div class="actions">
               <button type="button" id="btnSaveNames">Guardar lista</button>
-              <button type="button" class="secondary" id="btnSample">Carregar 48 nomes de exemplo</button>
             </div>
           </article>
 
