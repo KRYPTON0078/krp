@@ -2,7 +2,7 @@
 
 Site público para o sorteio de Natal. Cada pessoa escreve o nome, recebe um código de 4 dígitos, e só vê o amigo oculto quando o organizador abre a revelação.
 
-Site previsto: https://krypton0078.github.io/krp/
+Site: https://krypton0078.github.io/krp/
 
 ## Duas fases
 
