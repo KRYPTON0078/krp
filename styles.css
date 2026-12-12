@@ -18,7 +18,7 @@ body { color: var(--ink); }
   position: fixed;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(255, 236, 196, 0.18), rgba(8, 70, 84, 0.28)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(8, 70, 84, 0.12)),
     url("assets/mozambique-beach.jpg") center / cover no-repeat;
   z-index: -1;
 }
@@ -36,14 +36,11 @@ body { color: var(--ink); }
   position: sticky;
   top: 18px;
   align-self: start;
-  background: rgba(255, 250, 242, 0.82);
-  border: 1px solid var(--line);
-  border-radius: 22px;
   padding: 12px;
   text-align: center;
 }
 .map-panel img { width: 100%; height: auto; display: block; }
-.map-panel p { margin: 8px 0 0; font-weight: 700; color: var(--sea); }
+.map-panel p { margin: 8px 0 0; font-weight: 700; color: var(--sea); text-shadow: 0 0 6px rgba(255, 255, 255, 0.9); }
 
 .wrap { min-width: 0; }
 .top {
