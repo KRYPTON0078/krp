@@ -310,7 +310,7 @@ begin
       and not (name_key = any(seen));
   select coalesce(array_agg(name_key order by name_key), '{}') into after_keys from public.participants;
   if before_keys is distinct from after_keys then
-    update public.participants set friend_id = null, revealed_at = null;
+    update public.participants set friend_id = null, revealed_at = null where id is not null;
     update public.event set drawn = false, reveal_enabled = false where id = 1;
   end if;
   return jsonb_build_object('ok', true, 'count', (select count(*) from public.participants));
