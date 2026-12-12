@@ -34,3 +34,8 @@ python -m http.server 8080
 ```bash
 node --test tests/draw.test.mjs
 ```
+
+## Fotografia
+
+Fundo: [Africa's longest suspension bridge](https://commons.wikimedia.org/wiki/File:Africa%27s_longest_suspension_bridge.jpg), de Julia Grahl, licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Redimensionada.
+
