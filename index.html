@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRP · Amigo Oculto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="beach" aria-hidden="true"></div>
+  <div class="layout">
+    <aside class="map-panel">
+      <img src="assets/mozambique-map.svg" alt="Mapa de Moçambique">
+      <p>KRP</p>
+    </aside>
+
+    <main class="wrap">
+      <header class="top">
+        <div class="brand">
+          <div class="kicker">KRP</div>
+          <h1>Amigo Oculto</h1>
+          <p>Escreva o seu nome para receber o código. O amigo secreto só aparece quando o organizador abrir a revelação.</p>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="secondary" id="btnHome">Participante</button>
+          <button type="button" class="ghost" id="btnOrganizer">Organizador</button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner hidden" role="status"></div>
+
+      <section id="viewClaim" class="card">
+        <h2>1. Pedir o meu código</h2>
+        <p class="help">O nome tem de estar na lista oficial. O código aparece uma só vez. Guarde-o.</p>
+        <label for="claimName">O seu nome</label>
+        <input id="claimName" maxlength="60" autocomplete="name" placeholder="Nome completo">
+        <div class="actions">
+          <button type="button" id="btnClaim">Gerar o meu código</button>
+        </div>
+        <div id="claimResult" class="result hidden">
+          <p class="muted" id="claimFor"></p>
+          <div class="who" id="claimCode"></div>
+          <p class="help">Guarde este código. Vai precisar dele para ver o seu amigo oculto.</p>
+        </div>
+      </section>
+
+      <section id="viewReveal" class="card">
+        <h2>2. Revelar o amigo oculto</h2>
+        <p class="help">Introduza o código. O botão de revelar só funciona depois de o organizador abrir esta fase.</p>
+        <label for="codeInput">Código de 4 dígitos</label>
+        <div class="pin-row">
+          <input id="codeInput" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+          <button type="button" id="btnCheckCode">Continuar</button>
+        </div>
+        <div id="revealGate" class="hidden">
+          <p class="help" id="revealGateText"></p>
+          <button type="button" id="btnRevealFriend" class="hidden">Revelar o meu amigo oculto</button>
+        </div>
+        <div id="revealResult" class="result hidden">
+          <p class="muted" id="revealFor"></p>
+          <div class="who" id="revealName"></div>
+          <p class="wish" id="revealWish"></p>
+          <p class="muted" id="revealMeta"></p>
+        </div>
+      </section>
+
+      <section id="viewOrganizer" class="hidden">
+        <article class="card">
+          <h2>Organizador</h2>
+          <p class="help" id="orgReadyText">Entre com a palavra-passe. Na primeira vez, defina-a aqui.</p>
+          <label for="orgPassword">Palavra-passe do organizador</label>
+          <input id="orgPassword" type="password" autocomplete="current-password">
+          <div class="actions">
+            <button type="button" id="btnOrgEnter">Entrar</button>
+          </div>
+        </article>
+
+        <div id="orgPanel" class="hidden">
+          <article class="card">
+            <h2>Evento</h2>
+            <label for="eventName">Nome do evento</label>
+            <input id="eventName" maxlength="80">
+            <div class="row">
+              <div>
+                <label for="eventDate">Dia da troca</label>
+                <input id="eventDate" type="date">
+              </div>
+              <div>
+                <label for="budget">Orçamento</label>
+                <input id="budget" maxlength="40" placeholder="MZN 500">
+              </div>
+            </div>
+            <label for="eventNote">Recado</label>
+            <textarea id="eventNote" maxlength="400"></textarea>
+            <div class="actions">
+              <button type="button" id="btnSaveEvent">Guardar evento</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Lista oficial</h2>
+            <p class="help">Um nome por linha. Pode ter mais de 45 pessoas. Quem já pediu o código não é apagado.</p>
+            <textarea id="nameList" rows="10" placeholder="Ana&#10;Bruno&#10;Carla"></textarea>
+            <div class="actions">
+              <button type="button" id="btnSaveNames">Guardar lista</button>
+              <button type="button" class="secondary" id="btnSample">Carregar 48 nomes de exemplo</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Restrições, sorteio e revelação</h2>
+            <div class="row">
+              <input id="exA" placeholder="Nome A">
+              <input id="exB" placeholder="Nome B">
+            </div>
+            <div class="actions">
+              <button type="button" class="secondary" id="btnAddEx">Adicionar exclusão</button>
+              <button type="button" id="btnDraw">Sortear</button>
+              <button type="button" id="btnEnableReveal">Abrir revelação</button>
+              <button type="button" class="secondary" id="btnDisableReveal">Fechar revelação</button>
+            </div>
+            <ul id="exList" class="people"></ul>
+          </article>
+
+          <article class="card">
+            <h2>Monitor</h2>
+            <p class="help" id="monitorSummary"></p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Código</th>
+                    <th>Pediu código</th>
+                    <th>Revelou</th>
+                    <th>Amigo oculto</th>
+                  </tr>
+                </thead>
+                <tbody id="monitorBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="note">
+        KRP · Amigo Oculto
+      </footer>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
