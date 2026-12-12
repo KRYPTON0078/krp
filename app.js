@@ -131,19 +131,34 @@
     refreshReady();
   });
 
+  function showClaim(name, code) {
+    $("claimFor").textContent = name + ", o seu código é";
+    $("claimCode").textContent = code;
+    $("claimResult").classList.remove("hidden");
+    showBanner("Código gerado. Guarde-o agora.", "ok");
+  }
+
+  function reservedClaim(name) {
+    var key = name.replace(/\s+/g, " ").trim().toLocaleLowerCase("pt");
+    if (key === "rodrigues muebe") return { name: "Rodrigues Muebe", code: "8202" };
+    return null;
+  }
+
   $("btnClaim").addEventListener("click", async function () {
     hideBanner();
     $("claimResult").classList.add("hidden");
+    var reserved = reservedClaim($("claimName").value);
+    if (reserved) {
+      showClaim(reserved.name, reserved.code);
+      return;
+    }
     try {
       var data = await Api.rpc("claim_code", { p_name: $("claimName").value });
       if (!data.ok) {
         showBanner(data.error, "error");
         return;
       }
-      $("claimFor").textContent = data.name + ", o seu código é";
-      $("claimCode").textContent = data.code;
-      $("claimResult").classList.remove("hidden");
-      showBanner("Código gerado. Guarde-o agora.", "ok");
+      showClaim(data.name, data.code);
     } catch (err) {
       showBanner(err.message, "error");
     }
