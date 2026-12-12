@@ -25,9 +25,9 @@ body { color: var(--ink); }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(180px, 280px) 1fr;
+  grid-template-columns: 1fr;
   gap: 18px;
-  width: min(1180px, calc(100% - 28px));
+  width: min(860px, calc(100% - 28px));
   margin: 0 auto;
   padding: 22px 0 48px;
 }
