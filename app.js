@@ -298,6 +298,10 @@
     }
   });
 
-  showParticipant();
+  if (location.hash === "#painel") {
+    showOrganizer();
+  } else {
+    showParticipant();
+  }
   refreshReady();
 })();
