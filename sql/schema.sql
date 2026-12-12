@@ -35,6 +35,15 @@ create table if not exists public.exclusions (
   check (a_id <> b_id)
 );
 
+create table if not exists public.fixed_pairs (
+  giver_id uuid primary key references public.participants(id) on delete cascade,
+  receiver_id uuid not null unique references public.participants(id) on delete cascade,
+  check (giver_id <> receiver_id)
+);
+
+alter table public.fixed_pairs enable row level security;
+revoke all on table public.fixed_pairs from anon, authenticated;
+
 alter table public.event enable row level security;
 alter table public.participants enable row level security;
 alter table public.exclusions enable row level security;
@@ -239,6 +248,7 @@ begin
     'ok', true,
     'name', rec.name,
     'friend', friend.name,
+    'names', (select coalesce(jsonb_agg(name), '[]'::jsonb) from public.participants where id <> rec.id),
     'wish', friend.wish,
     'event_name', ev.name,
     'event_date', ev.event_date,
@@ -419,6 +429,7 @@ declare
   ok boolean;
   tmp uuid;
   j int;
+  fp record;
 begin
   perform public.require_organizer(p_password);
   select array_agg(id order by name) into ids from public.participants;
@@ -435,9 +446,26 @@ begin
       receivers[i] := receivers[j];
       receivers[j] := tmp;
     end loop;
+    for fp in select giver_id, receiver_id from public.fixed_pairs loop
+      i := array_position(ids, fp.giver_id);
+      j := array_position(receivers, fp.receiver_id);
+      if i is not null and j is not null then
+        tmp := receivers[i];
+        receivers[i] := receivers[j];
+        receivers[j] := tmp;
+      end if;
+    end loop;
     ok := true;
     for i in 1..n loop
       if receivers[i] = ids[i] then
+        ok := false;
+        exit;
+      end if;
+      if exists (
+        select 1 from public.fixed_pairs f
+        where (f.giver_id = ids[i] and f.receiver_id <> receivers[i])
+           or (f.receiver_id = receivers[i] and f.giver_id <> ids[i])
+      ) then
         ok := false;
         exit;
       end if;

@@ -145,6 +145,7 @@
   $("btnCheckCode").addEventListener("click", async function () {
     hideBanner();
     $("revealResult").classList.add("hidden");
+    $("wheelWrap").classList.add("hidden");
     $("revealGate").classList.add("hidden");
     $("btnRevealFriend").classList.add("hidden");
     checkedCode = $("codeInput").value.trim();
@@ -166,6 +167,81 @@
     }
   });
 
+  var WHEEL_COLORS = ["#b3261e", "#0f6b5c", "#d9a441", "#1d4e89", "#c2552f", "#2e7d32"];
+
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function drawWheel(ctx, labels, angle) {
+    var size = ctx.canvas.width, c = size / 2, r = c - 8;
+    var slice = (Math.PI * 2) / labels.length;
+    ctx.clearRect(0, 0, size, size);
+    for (var i = 0; i < labels.length; i++) {
+      var start = angle + i * slice;
+      ctx.beginPath();
+      ctx.moveTo(c, c);
+      ctx.arc(c, c, r, start, start + slice);
+      ctx.closePath();
+      ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+      ctx.fill();
+      ctx.strokeStyle = "#fff8ec";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(c, c);
+      ctx.rotate(start + slice / 2);
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 22px system-ui, sans-serif";
+      ctx.fillText(labels[i].slice(0, 14), r - 18, 0);
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(c, c, 34, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff8ec";
+    ctx.fill();
+    ctx.fillStyle = "#b3261e";
+    ctx.font = "bold 20px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("KRP", c, c);
+  }
+
+  function spinWheel(friend, names) {
+    var others = shuffle(names.filter(function (n) { return n !== friend; })).slice(0, 11);
+    var labels = shuffle(others.concat([friend]));
+    var target = labels.indexOf(friend);
+    var slice = (Math.PI * 2) / labels.length;
+    var pointer = -Math.PI / 2;
+    var jitter = (Math.random() - 0.5) * slice * 0.6;
+    var finalAngle = pointer - (target + 0.5) * slice + jitter;
+    var turns = 6;
+    var startAngle = finalAngle - turns * Math.PI * 2;
+    var duration = 5000;
+    var canvas = $("wheel");
+    var ctx = canvas.getContext("2d");
+    $("wheelWrap").classList.remove("hidden");
+    return new Promise(function (resolve) {
+      var t0 = null;
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / duration);
+        var eased = 1 - Math.pow(1 - p, 4);
+        drawWheel(ctx, labels, startAngle + (finalAngle - startAngle) * eased);
+        if (p < 1) requestAnimationFrame(frame);
+        else setTimeout(resolve, 600);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
   $("btnRevealFriend").addEventListener("click", async function () {
     hideBanner();
     try {
@@ -174,6 +250,10 @@
         showBanner(data.error, data.locked ? "" : "error");
         return;
       }
+      $("btnRevealFriend").disabled = true;
+      $("revealResult").classList.add("hidden");
+      await spinWheel(data.friend, data.names || []);
+      $("btnRevealFriend").disabled = false;
       $("revealFor").textContent = data.name + ", o seu amigo oculto é";
       $("revealName").textContent = data.friend;
       $("revealWish").textContent = data.wish
@@ -185,6 +265,7 @@
       if (data.note) bits.push(data.note);
       $("revealMeta").textContent = bits.join(" · ");
       $("revealResult").classList.remove("hidden");
+      $("revealResult").scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) {
       showBanner(err.message, "error");
     }
