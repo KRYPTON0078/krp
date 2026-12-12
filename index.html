@@ -19,6 +19,7 @@
         </div>
         <div class="nav-actions">
           <button type="button" class="secondary" id="btnHome">Participante</button>
+          <button type="button" class="secondary" id="btnWishTab">Lista de desejos</button>
           <button type="button" class="ghost" id="btnOrganizer">Organizador</button>
         </div>
       </header>
@@ -57,6 +58,18 @@
           <div class="who" id="revealName"></div>
           <p class="wish" id="revealWish"></p>
           <p class="muted" id="revealMeta"></p>
+        </div>
+      </section>
+
+      <section id="viewWish" class="card hidden">
+        <h2>Lista de desejos</h2>
+        <p class="help">Introduza o seu código e escreva o que gostaria de receber. Quem o tirou verá isto na revelação. Pode voltar e mudar até ao dia da troca.</p>
+        <label for="wishCode">Código de 4 dígitos</label>
+        <input id="wishCode" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" class="code-input">
+        <label for="wishText">O que gostarias de receber?</label>
+        <textarea id="wishText" maxlength="300" placeholder="Ex.: um livro, perfume, chocolate…"></textarea>
+        <div class="actions">
+          <button type="button" id="btnSaveWish">Guardar desejo</button>
         </div>
       </section>
 
@@ -134,6 +147,7 @@
                     <th>Pediu código</th>
                     <th>Revelou</th>
                     <th>Amigo oculto</th>
+                    <th>Desejo</th>
                   </tr>
                 </thead>
                 <tbody id="monitorBody"></tbody>

@@ -248,6 +248,26 @@ begin
 end;
 $$;
 
+create or replace function public.save_wish(p_code text, p_wish text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  rec public.participants%rowtype;
+  clean text;
+begin
+  select * into rec from public.participants where code = trim(p_code);
+  if not found then
+    return jsonb_build_object('ok', false, 'error', 'Código inválido.');
+  end if;
+  clean := nullif(left(trim(coalesce(p_wish, '')), 300), '');
+  update public.participants set wish = clean where id = rec.id;
+  return jsonb_build_object('ok', true, 'name', rec.name, 'wish', clean);
+end;
+$$;
+
 create or replace function public.save_event(
   p_password text,
   p_name text,
@@ -465,6 +485,7 @@ grant execute on function public.setup_organizer(text) to anon, authenticated;
 grant execute on function public.claim_code(text) to anon, authenticated;
 grant execute on function public.reveal_status(text) to anon, authenticated;
 grant execute on function public.reveal_friend(text) to anon, authenticated;
+grant execute on function public.save_wish(text, text) to anon, authenticated;
 grant execute on function public.save_event(text, text, date, text, text) to anon, authenticated;
 grant execute on function public.save_names(text, text[]) to anon, authenticated;
 grant execute on function public.save_exclusion(text, text, text) to anon, authenticated;

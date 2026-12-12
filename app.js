@@ -18,16 +18,22 @@
     $("banner").classList.add("hidden");
   }
 
+  function showOnly(ids) {
+    ["viewClaim", "viewReveal", "viewWish", "viewOrganizer"].forEach(function (id) {
+      $(id).classList.toggle("hidden", ids.indexOf(id) < 0);
+    });
+  }
+
   function showParticipant() {
-    $("viewClaim").classList.remove("hidden");
-    $("viewReveal").classList.remove("hidden");
-    $("viewOrganizer").classList.add("hidden");
+    showOnly(["viewClaim", "viewReveal"]);
+  }
+
+  function showWish() {
+    showOnly(["viewWish"]);
   }
 
   function showOrganizer() {
-    $("viewClaim").classList.add("hidden");
-    $("viewReveal").classList.add("hidden");
-    $("viewOrganizer").classList.remove("hidden");
+    showOnly(["viewOrganizer"]);
   }
 
   async function refreshReady() {
@@ -65,7 +71,7 @@
     body.innerHTML = "";
     people.forEach(function (p) {
       var tr = document.createElement("tr");
-      [p.name, p.code || "—", p.claimed_at ? "Sim" : "Não", p.revealed_at ? "Sim" : "Não", p.friend || "—"].forEach(function (value) {
+      [p.name, p.code || "—", p.claimed_at ? "Sim" : "Não", p.revealed_at ? "Sim" : "Não", p.friend || "—", p.wish || "—"].forEach(function (value) {
         var td = document.createElement("td");
         td.textContent = value;
         tr.appendChild(td);
@@ -88,6 +94,30 @@
     hideBanner();
     showParticipant();
   });
+  $("btnWishTab").addEventListener("click", function () {
+    hideBanner();
+    showWish();
+  });
+
+  $("btnSaveWish").addEventListener("click", async function () {
+    hideBanner();
+    try {
+      var data = await Api.rpc("save_wish", {
+        p_code: $("wishCode").value.trim(),
+        p_wish: $("wishText").value,
+      });
+      if (!data.ok) {
+        showBanner(data.error, "error");
+        return;
+      }
+      showBanner(data.wish
+        ? data.name + ", o seu desejo foi guardado."
+        : data.name + ", o seu desejo foi apagado.", "ok");
+    } catch (err) {
+      showBanner(err.message, "error");
+    }
+  });
+
   $("btnOrganizer").addEventListener("click", function () {
     hideBanner();
     showOrganizer();
@@ -146,7 +176,9 @@
       }
       $("revealFor").textContent = data.name + ", o seu amigo oculto é";
       $("revealName").textContent = data.friend;
-      $("revealWish").textContent = data.wish ? "Sugestão: " + data.wish : "";
+      $("revealWish").textContent = data.wish
+        ? "Lista de desejos: " + data.wish
+        : "Ainda sem lista de desejos. Volte mais tarde com o mesmo código para ver se já escreveu.";
       var bits = [];
       if (data.event_date) bits.push("Troca: " + data.event_date);
       if (data.budget) bits.push("Orçamento: " + data.budget);
@@ -300,6 +332,8 @@
 
   if (location.hash === "#painel") {
     showOrganizer();
+  } else if (location.hash === "#desejos") {
+    showWish();
   } else {
     showParticipant();
   }

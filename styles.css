@@ -119,15 +119,15 @@ textarea { min-height: 84px; resize: vertical; }
   margin: 0 0 14px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(201, 132, 42, 0.16);
-  border: 1px solid rgba(201, 132, 42, 0.4);
+  background: #fbf0dc;
+  border: 1px solid rgba(201, 132, 42, 0.5);
 }
-.banner.error { background: rgba(212, 101, 74, 0.16); border-color: rgba(212, 101, 74, 0.45); }
-.banner.ok { background: rgba(14, 116, 144, 0.14); border-color: rgba(14, 116, 144, 0.4); }
+.banner.error { background: #fbe1d9; border-color: rgba(212, 101, 74, 0.6); }
+.banner.ok { background: #dcf0f4; border-color: rgba(14, 116, 144, 0.5); }
 .hidden { display: none !important; }
 
 .pin-row { display: flex; gap: 10px; margin: 8px 0 12px; }
-.pin-row input {
+.pin-row input, .code-input {
   width: 140px;
   text-align: center;
   letter-spacing: 0.28em;
