@@ -67,6 +67,13 @@
       people.length + " nomes · " + claimed + " já pediram o código · " +
       revealed + " já revelaram · revelação " + (ev.reveal_enabled ? "aberta" : "fechada") +
       " · sorteio " + (ev.drawn ? "feito" : "por fazer");
+    $("revealStatusText").textContent = ev.reveal_enabled
+      ? "A revelação está aberta. Qualquer participante com o código já pode ver o seu amigo oculto."
+      : (ev.drawn
+        ? "O sorteio já foi feito. Carregue no botão para disponibilizar a revelação a todos."
+        : "Faça o sorteio primeiro. Depois carregue no botão para disponibilizar a revelação a todos.");
+    $("btnEnableReveal").disabled = !!ev.reveal_enabled;
+    $("btnDisableReveal").disabled = !ev.reveal_enabled;
     var body = $("monitorBody");
     body.innerHTML = "";
     people.forEach(function (p) {
@@ -388,6 +395,7 @@
   });
 
   $("btnEnableReveal").addEventListener("click", async function () {
+    if (!confirm("Disponibilizar a revelação para todos os participantes?")) return;
     try {
       var data = await Api.rpc("set_reveal", { p_password: orgPassword, p_enabled: true });
       if (!data.ok) {
@@ -395,7 +403,7 @@
         return;
       }
       await loadMonitor();
-      showBanner("Revelação aberta.", "ok");
+      showBanner("Revelação disponível para todos.", "ok");
     } catch (err) {
       showBanner(err.message, "error");
     }

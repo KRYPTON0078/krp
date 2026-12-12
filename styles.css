@@ -90,6 +90,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   margin-bottom: 14px;
 }
 .card h2 { margin: 0 0 10px; }
+.reveal-card { border-color: rgba(201, 132, 42, 0.55); }
+.reveal-card #btnEnableReveal { font-size: 1.05rem; padding: 12px 20px; }
 .help, .muted, .note { color: var(--muted); }
 
 label { display: block; font-size: 0.86rem; color: var(--muted); margin: 10px 0 6px; }

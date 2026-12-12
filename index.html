@@ -89,6 +89,15 @@
         </article>
 
         <div id="orgPanel" class="hidden">
+          <article class="card reveal-card">
+            <h2>Revelação para todos</h2>
+            <p class="help" id="revealStatusText">A revelação está fechada. Ninguém consegue ver o amigo oculto.</p>
+            <div class="actions">
+              <button type="button" id="btnEnableReveal">Disponibilizar revelação para todos</button>
+              <button type="button" class="secondary" id="btnDisableReveal">Fechar revelação</button>
+            </div>
+          </article>
+
           <article class="card">
             <h2>Evento</h2>
             <label for="eventName">Nome do evento</label>
@@ -133,8 +142,6 @@
             <div class="actions">
               <button type="button" class="secondary" id="btnAddEx">Adicionar exclusão</button>
               <button type="button" id="btnDraw">Sortear</button>
-              <button type="button" id="btnEnableReveal">Abrir revelação</button>
-              <button type="button" class="secondary" id="btnDisableReveal">Fechar revelação</button>
             </div>
             <ul id="exList" class="people"></ul>
           </article>
